@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import filesRouter from './routes/files';
 import foldersRouter from './routes/folders';
+import pigLatinRouter from './routes/pigLatin';
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -14,6 +15,7 @@ app.get('/health', (_req, res) => {
 
 app.use('/files', filesRouter);
 app.use('/folders', foldersRouter);
+app.use('/pig-latin', pigLatinRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: `Route ${req.method} ${req.path} not found` });
